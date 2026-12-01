@@ -1,0 +1,13 @@
+{
+  "name": "mystack-for-you",
+  "owner": {
+    "name": "gustamdev"
+  },
+  "plugins": [
+    {
+      "name": "mystack-for-you",
+      "source": "./",
+      "description": "Orquestrador de agentes que mapeia as skills e subagentes já instalados pelo usuário e roteia tarefas para eles, sem trazer skills/agentes próprios."
+    }
+  ]
+}

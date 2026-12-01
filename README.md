@@ -1,42 +1,130 @@
-# MyStack for you
+<h1 align="center">MyStack for you</h1>
 
-Orquestrador de agentes para Claude Code que não traz skills nem subagentes
-próprios. Ao instalar, ele mapeia as skills e subagentes que **você** já tem
-instalados (globais e do projeto) por domínio (backend, dados, segurança,
-design, etc.) e passa a rotear tarefas para eles. Sem suas skills instaladas,
-ele faz o trabalho sozinho.
+<p align="center">
+  <strong>Orquestrador de agentes portátil: não traz skills nem subagentes próprios.</strong><br>
+  Ao instalar, mapeia as skills e subagentes que <strong>você</strong> já tem e passa a rotear tarefas usando o seu próprio arsenal.
+</p>
 
-## Instalar
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-141414?labelColor=333333" alt="Licença MIT"></a>
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-141414?labelColor=333333" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/python-3-141414?labelColor=333333" alt="Python 3">
+</p>
 
-```
-/plugin install mystack-for-you@<owner>/MyStack-for-you
-```
+<p align="center">
+  <a href="#o-que-é">O que é</a> ·
+  <a href="#como-funciona">Como funciona</a> ·
+  <a href="#instalar-claude-code">Instalar (Claude Code)</a> ·
+  <a href="#instalar-manual-qualquer-agente">Instalar manual</a> ·
+  <a href="#comandos">Comandos</a> ·
+  <a href="#limites-conhecidos">Limites</a> ·
+  <a href="#estrutura">Estrutura</a> ·
+  <a href="#licença">Licença</a>
+</p>
 
-Na primeira sessão depois de instalado, o hook `SessionStart` roda o scan
-automaticamente e gera `~/.claude/mystack/ORCHESTRATOR_MAP.md`.
+---
 
-Para reescanear a qualquer momento (depois de instalar uma skill nova, por
-exemplo):
+## O que é
 
-```
-/mystack-scan
-```
+Um plugin de orquestração para agentes de IA (Claude Code e compatíveis) que
+**não publica skill ou subagente nenhum seu**. Em vez disso, na instalação ele
+escaneia o que o próprio usuário já tem instalado — skills e subagentes,
+globais e do projeto — classifica por domínio (backend, dados, segurança,
+design, etc.) e gera um mapa. A skill orquestradora lê esse mapa antes de
+cada tarefa e decide: usa o item do usuário que casa com o domínio, ou faz a
+tarefa sozinha se não houver nada parecido.
+
+Resultado: qualquer pessoa que clone este repositório passa a ter um
+orquestrador funcionando com o próprio conjunto de ferramentas, sem copiar
+nenhuma skill de terceiros.
 
 ## Como funciona
 
-- `scripts/scan.py` — lê `SKILL.md` (nome + description) de
-  `~/.claude/**/SKILL.md` e `.claude/**/SKILL.md` do projeto, e subagentes em
-  `~/.claude/agents/*.md` e `.claude/agents/*.md`. Classifica cada um em
-  domínios por palavras-chave na description, sem precisar conhecer o
-  conteúdo da skill.
-- `skills/orchestrator/SKILL.md` — regras de roteamento, paralelismo e
-  autorização obrigatória (SQL, deploy/push, APIs pagas) que leem o mapa
-  gerado em vez de uma lista fixa de skills/agentes.
-- Nenhuma skill ou agente específico é publicado aqui — só o mecanismo de
-  descoberta e as regras de orquestração.
+```
+instalar o plugin
+        │
+        ▼
+hook SessionStart ──► scripts/scan.py
+        │                   │
+        │                   ├─ lê SKILL.md em ~/.claude/** e ./.claude/**
+        │                   ├─ lê agents/*.md em ~/.claude e ./.claude
+        │                   └─ classifica nome+description por domínio
+        ▼                   ▼
+~/.claude/mystack/ORCHESTRATOR_MAP.md   (domínio → skills/agentes do usuário)
+        │
+        ▼
+skills/orchestrator/SKILL.md ──► antes de cada tarefa, lê o mapa e roteia
+```
 
-## Limitação conhecida
+- `scripts/scan.py` não lê o conteúdo de nenhuma skill de terceiros, só o
+  frontmatter (`name` e `description`) de cada `SKILL.md`/agente.
+- O mapa é regenerado a qualquer momento com `/mystack-scan` (por exemplo,
+  depois de instalar uma skill nova).
 
-A classificação por domínio é por palavra-chave na `description` das
-skills/agentes; descriptions vagas podem cair em "geral". Rode
-`/mystack-scan` de novo depois de melhorar a description de uma skill.
+## Instalar (Claude Code)
+
+Dentro de uma sessão do Claude Code:
+
+```
+/plugin marketplace add gustamdev/MyStack-for-you
+/plugin install mystack-for-you@mystack-for-you
+```
+
+Na primeira sessão depois disso, o hook `SessionStart` roda o scan sozinho e
+gera `~/.claude/mystack/ORCHESTRATOR_MAP.md`. Nada mais precisa ser
+configurado.
+
+## Instalar manual (qualquer agente)
+
+Para um agente/harness que não lê plugins de marketplace, mas entende
+hooks, skills e comandos no formato Claude Code (ou similar), os passos são
+mecânicos:
+
+```bash
+git clone https://github.com/gustamdev/MyStack-for-you.git
+cd MyStack-for-you
+python3 scripts/scan.py        # gera ~/.claude/mystack/ORCHESTRATOR_MAP.md
+cat ~/.claude/mystack/ORCHESTRATOR_MAP.md
+```
+
+Depois disso, qualquer agente lendo `skills/orchestrator/SKILL.md` já tem a
+regra de roteamento (ler o mapa, usar o item do usuário que casar com o
+domínio da tarefa, pedir autorização antes de SQL/deploy/API paga). Para um
+agente manter o scan sempre atualizado, basta chamar
+`python3 scripts/scan.py` de novo a qualquer momento (é idempotente —
+reescreve o mesmo arquivo).
+
+## Comandos
+
+| Comando | Faz |
+|---|---|
+| `/mystack-scan` | Reescaneia skills/agentes instalados e regenera o mapa. |
+
+## Limites conhecidos
+
+- A classificação por domínio usa palavras-chave na `description` das
+  skills/agentes; description vaga pode cair em "geral". Melhore a
+  description da skill e rode `/mystack-scan` de novo.
+- O scan só vê skills/agentes já instalados localmente (`~/.claude` e
+  `./.claude`); plugins de terceiros que guardam skills em outro caminho não
+  entram no mapa.
+
+## Estrutura
+
+```
+.claude-plugin/
+  plugin.json        manifesto do plugin
+  marketplace.json    entrada de marketplace para /plugin install
+hooks/
+  hooks.json          roda scripts/scan.py no SessionStart
+scripts/
+  scan.py             descobre e classifica skills/agentes do usuário
+skills/orchestrator/
+  SKILL.md            regras de roteamento, paralelismo e autorização
+commands/
+  mystack-scan.md     comando manual para reescanear
+```
+
+## Licença
+
+[MIT](LICENSE).
