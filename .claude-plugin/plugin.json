@@ -1,0 +1,9 @@
+{
+  "name": "mystack-for-you",
+  "version": "1.0.0",
+  "description": "Orquestrador de agentes/skills que se adapta ao que o usuário já tem instalado: mapeia os skills e subagentes locais em domínios e roteia tarefas para eles, sem depender de skills/agentes específicos do autor.",
+  "author": {
+    "name": "gustamdev"
+  },
+  "hooks": "./hooks/hooks.json"
+}
