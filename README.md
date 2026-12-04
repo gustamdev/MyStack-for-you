@@ -47,14 +47,8 @@ nenhuma skill de terceiros.
 
 ## Apresentação
 
-Deck HTML interativo explicando o projeto, no ar em
-**[mystack-for-you.vercel.app](https://mystack-for-you.vercel.app)** — dá
-pra passar os slides direto no navegador, sem instalar nada. Tem narração em
-português (ElevenLabs, voz Will), uma fala por slide — o botão **🔊
-Narração** nos controles liga/desliga, e o áudio troca sozinho a cada slide.
-O fonte do deck mora em [`docs/apresentacao/`](docs/apresentacao)
-(`deck.src.html` → `python3 build.py` gera o `.html` único e offline; os
-mp3 de `assets/audio/slides/` ficam fora do inline, de propósito).
+📑 **[Acesse a apresentação](https://mystack-for-you.vercel.app)** pra
+entender o projeto em slides, direto no navegador.
 
 ## Como funciona
 
