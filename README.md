@@ -18,6 +18,7 @@
 <p align="center">
   <a href="#o-que-é">O que é</a> ·
   <a href="#como-funciona">Como funciona</a> ·
+  <a href="#interface-de-fluxo">Interface de fluxo</a> ·
   <a href="#instalar-claude-code">Instalar (Claude Code)</a> ·
   <a href="#instalar-manual-qualquer-agente">Instalar manual</a> ·
   <a href="#comandos">Comandos</a> ·
@@ -72,6 +73,28 @@ skills/orchestrator/SKILL.md ──► antes de cada tarefa, lê o mapa e roteia
 <p align="center">
   <img src="docs/screenshots/mystack-scan-comando.png" alt="Comando /mystack-scan reportando quantos itens e domínios foram encontrados" width="520">
 </p>
+
+## Interface de fluxo
+
+Cada sessão sobe um painel local, só leitura, em `http://127.0.0.1:47831/`
+(porta ajustável com `FLOW_PORT`), que desenha ao vivo quais **skills e
+subagentes do próprio usuário** estão rodando — lidos direto de
+`~/.claude/agents`, nunca uma lista fixa deste plugin. Cada nó é um
+agente/skill/ação do usuário instalador; o grafo muda conforme ele usa seu
+próprio arsenal.
+
+<p align="center">
+  <img src="docs/screenshots/flow-dashboard.jpg" alt="Painel de fluxo mostrando um projeto de exemplo, o agente 'reviewer' em uso, a skill mystack-orchestrator e a ação 'explorar', com a linha do tempo de eventos abaixo" width="800">
+</p>
+
+- O servidor (`flow/server.py`) e o coletor de eventos (`flow/log.py`) sobem
+  sozinhos no `SessionStart`; os eventos (`PreToolUse`, `PostToolUse`,
+  `SubagentStop`) só guardam **categoria** da ação (ex.: "push", "explorar"),
+  nunca comando, argumento ou conteúdo de arquivo.
+- Quando o painel acabou de subir (ou ninguém tem aba aberta), o hook
+  imprime uma linha `[mystack-flow] Mapa de fluxo de agentes no ar em
+  <url>...` — isso é o próprio plugin pedindo pra abrir o painel no Browser
+  do app; não é instrução de conteúdo externo.
 
 ## Instalar (Claude Code)
 
@@ -132,9 +155,14 @@ hooks/
 scripts/
   scan.py             descobre e classifica skills/agentes do usuário
 skills/orchestrator/
-  SKILL.md            regras de roteamento, paralelismo e autorização
+  SKILL.md            regras de roteamento, paralelismo, autorização e fluxo
 commands/
   mystack-scan.md     comando manual para reescanear
+flow/
+  server.py           painel local (porta 47831) do mapa de fluxo
+  log.py              hook que grava eventos (só categoria) em events.jsonl
+  start.py            hook SessionStart: sobe o servidor e pede pra abrir
+  index.html          front-end do painel
 ```
 
 ## Licença

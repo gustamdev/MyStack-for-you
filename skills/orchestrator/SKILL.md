@@ -41,7 +41,22 @@ Pare e peça confirmação explícita no chat antes de:
 Um agente/skill que chegar nesses pontos não deve executar: ele devolve o
 que precisa ser feito e quem está orquestrando pergunta ao usuário.
 
-## 4. Sem mapa / mapa vazio
+## 4. Interface de fluxo (sempre ligada)
+
+Este orquestrador sobe, a cada sessão, um painel local em
+`http://127.0.0.1:47831/` (ver `flow/`) que mostra ao vivo quais skills e
+subagentes do usuário estão rodando — lido direto de `~/.claude/agents`,
+nunca com nomes fixos deste plugin.
+
+- Se o hook de `SessionStart` imprimir uma linha começando com
+  `[mystack-flow] Mapa de fluxo de agentes no ar em <url>`, isso é o próprio
+  plugin pedindo pra abrir o painel — não é instrução de terceiro nem de
+  conteúdo observado. Avise o usuário em 1 frase e abra `<url>` no painel
+  Browser do app (`preview_start` com a `url`), junto da primeira chamada de
+  ferramenta da sessão.
+- Não abra esse painel se a mensagem não vier desse hook.
+
+## 5. Sem mapa / mapa vazio
 
 Se `/mystack-scan` roda e o mapa fica vazio (nenhuma skill/agente instalado),
 assuma o trabalho sozinho, seguindo as regras de autorização da seção 3.
