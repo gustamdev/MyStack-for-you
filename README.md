@@ -47,6 +47,10 @@ nenhuma skill de terceiros.
 
 ## Apresentação
 
+<a href="https://mystack-for-you.vercel.app">
+  <img src="docs/screenshots/apresentacao-slide-01.png" alt="Capa da apresentação do MyStack for you, com o mascote 3D e o resumo do projeto" width="800">
+</a>
+
 📑 **[Acesse a apresentação](https://mystack-for-you.vercel.app)** pra
 entender o projeto em slides, direto no navegador.
 

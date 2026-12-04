@@ -56,7 +56,7 @@ img,video,canvas,svg{max-width:100%;max-height:100%;}
 .lead{font:400 30px/1.5 var(--font);color:var(--soft);margin:0;text-wrap:balance;}
 .hl{color:var(--hot);} .hl-on{color:var(--on);} .hl-t{color:var(--terra);}
 code,.mono{font-family:var(--mono);}
-.src{position:absolute;left:120px;bottom:52px;font:400 17px/1.4 var(--font);color:var(--mut);max-width:1450px;}
+.src{display:none;}
 
 /* === FUNDOS (gradientes nas cores do produto) === */
 .bg-terra{background:radial-gradient(1100px 820px at 78% 38%,rgba(217,130,93,.42),rgba(217,130,93,0) 66%),radial-gradient(900px 700px at 102% 104%,rgba(240,160,74,.26),rgba(240,160,74,0) 62%),linear-gradient(160deg,#1d1d1a 0%,#141412 70%)!important;}
@@ -844,14 +844,23 @@ body:hover .deck-controls{opacity:.85;}
   // Narração por slide: um áudio curto por slide (assets/audio/slides/slide-NN.mp3),
   // trocado toda vez que o slide muda, enquanto o botão estiver ligado.
   const narrBtn = document.getElementById('narr');
-  let narrating = false, narrAudio = null;
+  let narrating = true, narrAudio = null;
+  narrBtn.classList.add('on'); // narração ligada por padrão; navegador pode bloquear o 1º play sem gesto do usuário
   function playNarration(n) {
     if (!narrating) return;
     if (narrAudio) { narrAudio.pause(); narrAudio = null; }
     const num = String(n + 1).padStart(2, '0');
     narrAudio = new Audio(`assets/audio/slides/slide-${num}.mp3`);
-    narrAudio.play().catch(() => {});
+    narrAudio.play().catch(() => {}); // sem gesto do usuário ainda: navegador bloqueia, unlockNarration() tenta nesse áudio de novo
   }
+  // 1ª interação do usuário (clique, tecla ou toque) libera o autoplay com som.
+  function unlockNarration() {
+    if (narrating && narrAudio && narrAudio.paused) narrAudio.play().catch(() => {});
+    removeEventListener('pointerdown', unlockNarration);
+    removeEventListener('keydown', unlockNarration);
+  }
+  addEventListener('pointerdown', unlockNarration);
+  addEventListener('keydown', unlockNarration);
   narrBtn.onclick = e => {
     e.stopPropagation();
     narrating = !narrating;
