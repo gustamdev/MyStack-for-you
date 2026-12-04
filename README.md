@@ -120,6 +120,8 @@ git clone https://github.com/gustamdev/MyStack-for-you.git
 cd MyStack-for-you
 python3 scripts/scan.py        # gera ~/.claude/mystack/ORCHESTRATOR_MAP.md
 cat ~/.claude/mystack/ORCHESTRATOR_MAP.md
+
+python3 flow/start.py < /dev/null   # sobe o painel em http://127.0.0.1:47831/
 ```
 
 Depois disso, qualquer agente lendo `skills/orchestrator/SKILL.md` já tem a
@@ -127,7 +129,8 @@ regra de roteamento (ler o mapa, usar o item do usuário que casar com o
 domínio da tarefa, pedir autorização antes de SQL/deploy/API paga). Para um
 agente manter o scan sempre atualizado, basta chamar
 `python3 scripts/scan.py` de novo a qualquer momento (é idempotente —
-reescreve o mesmo arquivo).
+reescreve o mesmo arquivo). O painel (`flow/start.py`) também é idempotente:
+chamado de novo, só confere se o servidor já está no ar.
 
 ## Comandos
 
