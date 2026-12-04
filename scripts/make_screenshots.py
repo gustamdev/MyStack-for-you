@@ -65,7 +65,7 @@ render_terminal(
 
 render_terminal(
     [
-        ("~/MyStack-for-you $ /mystack-scan", PROMPT),
+        ("~/MyStack-for-you $ /mystack-for-you:scan", PROMPT),
         ("Reescaneando skills e subagentes instalados...", TEXT),
         ("", TEXT),
         ("Mapa atualizado: 6 itens encontrados (3 únicos) em 5 domínios:", GREEN),
@@ -76,7 +76,7 @@ render_terminal(
         ("usuário que instalou o MyStack for you.", TEXT),
     ],
     "docs/screenshots/mystack-scan-comando.png",
-    title="/mystack-scan",
+    title="/mystack-for-you:scan",
 )
 
 print("ok")

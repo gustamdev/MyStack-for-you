@@ -63,7 +63,7 @@ skills/orchestrator/SKILL.md ──► antes de cada tarefa, lê o mapa e roteia
 
 - `scripts/scan.py` não lê o conteúdo de nenhuma skill de terceiros, só o
   frontmatter (`name` e `description`) de cada `SKILL.md`/agente.
-- O mapa é regenerado a qualquer momento com `/mystack-scan` (por exemplo,
+- O mapa é regenerado a qualquer momento com `/mystack-for-you:scan` (por exemplo,
   depois de instalar uma skill nova).
 
 <p align="center">
@@ -71,7 +71,7 @@ skills/orchestrator/SKILL.md ──► antes de cada tarefa, lê o mapa e roteia
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/mystack-scan-comando.png" alt="Comando /mystack-scan reportando quantos itens e domínios foram encontrados" width="520">
+  <img src="docs/screenshots/mystack-scan-comando.png" alt="Comando /mystack-for-you:scan reportando quantos itens e domínios foram encontrados" width="520">
 </p>
 
 ## Interface de fluxo
@@ -136,17 +136,17 @@ chamado de novo, só confere se o servidor já está no ar.
 
 | Comando | Faz |
 |---|---|
-| `/mystack-scan` | Reescaneia skills/agentes instalados e regenera o mapa. |
-| `/mystack-flow-open` | Sobe (se precisar) e abre o painel de fluxo agora, na mão. |
-| `/mystack-flow-close` | Para o servidor local do painel. |
-| `/mystack-flow-auto-off` | Servidor e registro de eventos continuam; só para de abrir sozinho a cada sessão. |
-| `/mystack-flow-auto-on` | Volta ao padrão: abre sozinho a cada sessão. |
+| `/mystack-for-you:scan` | Reescaneia skills/agentes instalados e regenera o mapa. |
+| `/mystack-for-you:flow-open` | Sobe (se precisar) e abre o painel de fluxo agora, na mão. |
+| `/mystack-for-you:flow-close` | Para o servidor local do painel. |
+| `/mystack-for-you:flow-auto-off` | Servidor e registro de eventos continuam; só para de abrir sozinho a cada sessão. |
+| `/mystack-for-you:flow-auto-on` | Volta ao padrão: abre sozinho a cada sessão. |
 
 ## Limites conhecidos
 
 - A classificação por domínio usa palavras-chave na `description` das
   skills/agentes; description vaga pode cair em "geral". Melhore a
-  description da skill e rode `/mystack-scan` de novo.
+  description da skill e rode `/mystack-for-you:scan` de novo.
 - O scan só vê skills/agentes já instalados localmente (`~/.claude` e
   `./.claude`); plugins de terceiros que guardam skills em outro caminho não
   entram no mapa.
@@ -164,12 +164,16 @@ scripts/
 skills/orchestrator/
   SKILL.md            regras de roteamento, paralelismo, autorização e fluxo
 commands/
-  mystack-scan.md     comando manual para reescanear
+  scan.md             /mystack-for-you:scan — reescanear
+  flow-open.md        /mystack-for-you:flow-open
+  flow-close.md       /mystack-for-you:flow-close
+  flow-auto-on.md     /mystack-for-you:flow-auto-on
+  flow-auto-off.md    /mystack-for-you:flow-auto-off
 flow/
   server.py           painel local (porta 47831) do mapa de fluxo
   log.py              hook que grava eventos (só categoria) em events.jsonl
   start.py            hook SessionStart: sobe o servidor e pede pra abrir
-  stop.py             para o servidor (usado por /mystack-flow-close)
+  stop.py             para o servidor (usado por /mystack-for-you:flow-close)
   index.html          front-end do painel
 ```
 
