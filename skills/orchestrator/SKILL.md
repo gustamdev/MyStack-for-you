@@ -55,6 +55,11 @@ nunca com nomes fixos deste plugin.
   Browser do app (`preview_start` com a `url`), junto da primeira chamada de
   ferramenta da sessão.
 - Não abra esse painel se a mensagem não vier desse hook.
+- O usuário pode controlar isso a qualquer momento: `/mystack-flow-open`
+  (abre agora, na mão), `/mystack-flow-close` (para o servidor),
+  `/mystack-flow-auto-off` (servidor e registro de eventos continuam, só
+  para de pedir abertura automática) e `/mystack-flow-auto-on` (volta ao
+  padrão).
 
 ## 5. Sem mapa / mapa vazio
 

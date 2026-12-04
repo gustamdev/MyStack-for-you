@@ -11,6 +11,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
 PORT = int(os.environ.get('FLOW_PORT', 47831))
 URL = f'http://127.0.0.1:{PORT}/'
+AUTO_OFF_FLAG = os.path.join(D, '.auto_open_off')
 
 
 def up():
@@ -50,7 +51,7 @@ try:
             need_open = age > 8  # nenhuma aba do mapa aberta
         except Exception:
             need_open = False
-    if up() and need_open and not os.environ.get('FLOW_NO_OPEN'):
+    if up() and need_open and not os.environ.get('FLOW_NO_OPEN') and not os.path.exists(AUTO_OFF_FLAG):
         # Hook não controla o painel do app; pede ao Claude (1 linha, só quando o mapa não está aberto).
         print('[mystack-flow] Mapa de fluxo de agentes no ar em ' + URL +
               '. Avise em 1 frase e abra no painel Browser do app (preview_start com url) '

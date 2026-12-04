@@ -137,6 +137,10 @@ chamado de novo, só confere se o servidor já está no ar.
 | Comando | Faz |
 |---|---|
 | `/mystack-scan` | Reescaneia skills/agentes instalados e regenera o mapa. |
+| `/mystack-flow-open` | Sobe (se precisar) e abre o painel de fluxo agora, na mão. |
+| `/mystack-flow-close` | Para o servidor local do painel. |
+| `/mystack-flow-auto-off` | Servidor e registro de eventos continuam; só para de abrir sozinho a cada sessão. |
+| `/mystack-flow-auto-on` | Volta ao padrão: abre sozinho a cada sessão. |
 
 ## Limites conhecidos
 
@@ -165,6 +169,7 @@ flow/
   server.py           painel local (porta 47831) do mapa de fluxo
   log.py              hook que grava eventos (só categoria) em events.jsonl
   start.py            hook SessionStart: sobe o servidor e pede pra abrir
+  stop.py             para o servidor (usado por /mystack-flow-close)
   index.html          front-end do painel
 ```
 

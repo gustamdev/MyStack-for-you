@@ -1,0 +1,5 @@
+flow/events.jsonl
+flow/*.pid
+flow/.auto_open_off
+__pycache__/
+*.pyc

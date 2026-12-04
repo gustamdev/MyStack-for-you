@@ -6,6 +6,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 EV = os.path.join(D, 'events.jsonl')
 AG = os.path.expanduser('~/.claude/agents')
 PORT = int(os.environ.get('FLOW_PORT', 47831))
+PIDFILE = os.path.join(D, f'server.{PORT}.pid')
 LAST = [0.0]  # último acesso da página (para saber se há aba aberta)
 
 
@@ -101,4 +102,15 @@ class H(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     # 0.0.0.0: acessível por outros dispositivos da rede local. Sem autenticação; só leitura. Para voltar a
     # só esta máquina, use FLOW_HOST=127.0.0.1.
-    ThreadingHTTPServer((os.environ.get('FLOW_HOST', '0.0.0.0'), PORT), H).serve_forever()
+    try:
+        with open(PIDFILE, 'w') as f:
+            f.write(str(os.getpid()))
+    except OSError:
+        pass
+    try:
+        ThreadingHTTPServer((os.environ.get('FLOW_HOST', '0.0.0.0'), PORT), H).serve_forever()
+    finally:
+        try:
+            os.remove(PIDFILE)
+        except OSError:
+            pass
