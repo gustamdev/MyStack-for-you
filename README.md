@@ -87,6 +87,15 @@ próprio arsenal.
   <img src="docs/screenshots/flow-dashboard.jpg" alt="Painel de fluxo mostrando um projeto de exemplo, o agente 'reviewer' em uso, a skill mystack-orchestrator e a ação 'explorar', com a linha do tempo de eventos abaixo" width="800">
 </p>
 
+O botão **Ver tudo** troca de "só a sessão ativa" para o histórico completo:
+cada subagente disparado em paralelo (aqui `reviewer`, `docs`, `explorer` e
+`slides`, cada um com as skills que ele próprio usou) vira um ramo do grafo,
+junto com a skill `mystack-for-you:orchestrator` decidindo o roteamento.
+
+<p align="center">
+  <img src="docs/screenshots/flow-ver-tudo.jpg" alt="Painel em modo Ver tudo mostrando quatro subagentes disparados em paralelo (reviewer, docs, explorer, slides) cada um com suas próprias skills, e a skill orquestradora no centro do grafo" width="800">
+</p>
+
 - O servidor (`flow/server.py`) e o coletor de eventos (`flow/log.py`) sobem
   sozinhos no `SessionStart`; os eventos (`PreToolUse`, `PostToolUse`,
   `SubagentStop`) só guardam **categoria** da ação (ex.: "push", "explorar"),

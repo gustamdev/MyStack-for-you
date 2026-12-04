@@ -89,8 +89,11 @@ def record(h):
     ev = h.get('hook_event_name', '')
     ti = h.get('tool_input') or {}
     tn = h.get('tool_name', '')
+    # só o nome da pasta do projeto (não o caminho completo): o cabeçalho deste
+    # arquivo promete nunca gravar caminhos.
+    cwd = os.path.basename(os.path.normpath(h.get('cwd', ''))) if h.get('cwd') else ''
     rec = {'t': round(time.time(), 2), 'sid': h.get('session_id', '?'),
-           'cwd': h.get('cwd', ''), 'by': h.get('agent_type') or 'main'}
+           'cwd': cwd, 'by': h.get('agent_type') or 'main'}
     if ev == 'SessionStart':
         rec['k'] = 'session'
         rec['name'] = h.get('source', 'startup')
