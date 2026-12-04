@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/logo.png" alt="MyStack for you" width="120" height="97">
+</p>
+
 <h1 align="center">MyStack for you</h1>
 
 <p align="center">
@@ -60,6 +64,14 @@ skills/orchestrator/SKILL.md ──► antes de cada tarefa, lê o mapa e roteia
   frontmatter (`name` e `description`) de cada `SKILL.md`/agente.
 - O mapa é regenerado a qualquer momento com `/mystack-scan` (por exemplo,
   depois de instalar uma skill nova).
+
+<p align="center">
+  <img src="docs/screenshots/scan-funcionando.png" alt="Hook SessionStart rodando scripts/scan.py e gerando ORCHESTRATOR_MAP.md com skills/agentes de exemplo classificados por domínio" width="900">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mystack-scan-comando.png" alt="Comando /mystack-scan reportando quantos itens e domínios foram encontrados" width="520">
+</p>
 
 ## Instalar (Claude Code)
 
