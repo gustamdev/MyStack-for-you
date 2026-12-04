@@ -17,10 +17,12 @@
 
 <p align="center">
   <a href="#o-que-é">O que é</a> ·
+  <a href="#apresentação">Apresentação</a> ·
   <a href="#como-funciona">Como funciona</a> ·
   <a href="#interface-de-fluxo">Interface de fluxo</a> ·
   <a href="#instalar-claude-code">Instalar (Claude Code)</a> ·
   <a href="#instalar-manual-qualquer-agente">Instalar manual</a> ·
+  <a href="#presets-prontos-opcional">Presets</a> ·
   <a href="#comandos">Comandos</a> ·
   <a href="#limites-conhecidos">Limites</a> ·
   <a href="#estrutura">Estrutura</a> ·
@@ -42,6 +44,15 @@ tarefa sozinha se não houver nada parecido.
 Resultado: qualquer pessoa que clone este repositório passa a ter um
 orquestrador funcionando com o próprio conjunto de ferramentas, sem copiar
 nenhuma skill de terceiros.
+
+## Apresentação
+
+Deck HTML interativo explicando o projeto, no ar em
+**[mystack-for-you.vercel.app](https://mystack-for-you.vercel.app)** — dá
+pra passar os slides direto no navegador, sem instalar nada. Tem narração em
+português (ElevenLabs) tocável num player flutuante. O fonte do deck mora em
+[`docs/apresentacao/`](docs/apresentacao) (`deck.src.html` → `python3
+build.py` gera o `.html` único e offline).
 
 ## Como funciona
 
@@ -141,6 +152,25 @@ agente manter o scan sempre atualizado, basta chamar
 reescreve o mesmo arquivo). O painel (`flow/start.py`) também é idempotente:
 chamado de novo, só confere se o servidor já está no ar.
 
+## Presets prontos (opcional)
+
+Por padrão o MyStack só roteia pro que **você** já instalou. Quem quiser,
+pode além disso instalar um catálogo de skills/agentes prontos empacotados
+neste repositório, via comando — nada disso roda sozinho:
+
+```
+/mystack-for-you:install-presets
+```
+
+- O catálogo fica em [`presets/catalog.json`](presets/catalog.json); cada
+  entrada aponta pra uma pasta em `presets/skills/` ou `presets/agents/`.
+- `scripts/install_presets.py` copia cada preset pra `~/.claude/skills/` ou
+  `~/.claude/agents/`, **pulando qualquer destino que já exista** — nunca
+  sobrescreve skill/agente seu.
+- Hoje o catálogo só tem `mystack-hello`, um preset de exemplo (prova o
+  formato). Presets reais entram depois, só adicionando pasta + entrada no
+  catálogo.
+
 ## Comandos
 
 | Comando | Faz |
@@ -150,6 +180,7 @@ chamado de novo, só confere se o servidor já está no ar.
 | `/mystack-for-you:flow-close` | Para o servidor local do painel. |
 | `/mystack-for-you:flow-auto-off` | Servidor e registro de eventos continuam; só para de abrir sozinho a cada sessão. |
 | `/mystack-for-you:flow-auto-on` | Volta ao padrão: abre sozinho a cada sessão. |
+| `/mystack-for-you:install-presets` | Instala skills/agentes prontos do catálogo, sem sobrescrever os seus. |
 
 ## Limites conhecidos
 
@@ -178,12 +209,21 @@ commands/
   flow-close.md       /mystack-for-you:flow-close
   flow-auto-on.md     /mystack-for-you:flow-auto-on
   flow-auto-off.md    /mystack-for-you:flow-auto-off
+  install-presets.md  /mystack-for-you:install-presets
 flow/
   server.py           painel local (porta 47831) do mapa de fluxo
   log.py              hook que grava eventos (só categoria) em events.jsonl
   start.py            hook SessionStart: sobe o servidor e pede pra abrir
   stop.py             para o servidor (usado por /mystack-for-you:flow-close)
   index.html          front-end do painel
+presets/
+  catalog.json        catálogo de skills/agentes prontos instaláveis
+  skills/, agents/    conteúdo de cada preset
+docs/apresentacao/
+  deck.src.html       fonte do deck (editável)
+  build.py            gera MyStack-for-you.html/index.html (único, offline)
+  index.html          cópia publicada no Vercel, com player de narração
+  assets/audio/       narração em português (ElevenLabs)
 ```
 
 ## Licença

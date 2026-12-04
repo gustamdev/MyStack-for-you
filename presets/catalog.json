@@ -1,0 +1,12 @@
+{
+  "_comment": "Catálogo de skills/agentes prontos que o MyStack pode instalar sob pedido (/mystack-for-you:install-presets). Formato aberto: para adicionar um preset, crie a pasta em presets/skills/<id>/SKILL.md ou o arquivo em presets/agents/<id>.md e acrescente uma entrada aqui.",
+  "presets": [
+    {
+      "id": "mystack-hello",
+      "type": "skill",
+      "name": "mystack-hello",
+      "description": "Skill de exemplo: mostra o formato que um preset instalável precisa ter. Substitua por presets reais quando houver.",
+      "source": "skills/mystack-hello"
+    }
+  ]
+}
