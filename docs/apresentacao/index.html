@@ -331,6 +331,7 @@ code,.mono{font-family:var(--mono);}
 body:hover .deck-controls{opacity:.85;}
 .deck-controls button{font:600 14px/1 var(--font);background:rgba(29,29,26,.85);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;}
 .deck-controls button:focus-visible{outline:2px solid var(--hot);outline-offset:2px;}
+.deck-controls button#narr.on{background:var(--hot);color:#1b1b18;border-color:var(--hot);}
 </style>
 </head>
 <body>
@@ -716,7 +717,7 @@ body:hover .deck-controls{opacity:.85;}
 
 </div>
 </div>
-<div class="deck-controls"><button id="prev" aria-label="Slide anterior">←</button><button id="fs" aria-label="Tela cheia">Tela cheia</button><button id="next" aria-label="Próximo slide">→</button></div>
+<div class="deck-controls"><button id="prev" aria-label="Slide anterior">←</button><button id="narr" aria-label="Narração por slide">🔊 Narração</button><button id="fs" aria-label="Tela cheia">Tela cheia</button><button id="next" aria-label="Próximo slide">→</button></div>
 
 <script>
 (() => {
@@ -837,7 +838,27 @@ body:hover .deck-controls{opacity:.85;}
     bar.style.width = ((i + 1) / slides.length * 100) + '%';
     try { history.replaceState(null, '', '#' + (i + 1)); } catch (_) { /* shortcut: file:// no Safari bloqueia; só perde o #N */ }
     enter(slides[i]);
+    playNarration(i);
   }
+
+  // Narração por slide: um áudio curto por slide (assets/audio/slides/slide-NN.mp3),
+  // trocado toda vez que o slide muda, enquanto o botão estiver ligado.
+  const narrBtn = document.getElementById('narr');
+  let narrating = false, narrAudio = null;
+  function playNarration(n) {
+    if (!narrating) return;
+    if (narrAudio) { narrAudio.pause(); narrAudio = null; }
+    const num = String(n + 1).padStart(2, '0');
+    narrAudio = new Audio(`assets/audio/slides/slide-${num}.mp3`);
+    narrAudio.play().catch(() => {});
+  }
+  narrBtn.onclick = e => {
+    e.stopPropagation();
+    narrating = !narrating;
+    narrBtn.classList.toggle('on', narrating);
+    if (narrating) playNarration(i);
+    else if (narrAudio) { narrAudio.pause(); narrAudio = null; }
+  };
 
   const fs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   addEventListener('keydown', e => {
@@ -864,8 +885,5 @@ body:hover .deck-controls{opacity:.85;}
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fit(); go(Number.isFinite(start) ? start - 1 : 0); });
 })();
 </script>
-<div style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#1d1d1a;border:1px solid #34342f;border-radius:10px;padding:8px 12px;display:flex;gap:8px;align-items:center;font:13px system-ui,sans-serif;color:#ecece6">
-  <span>Narração</span><audio controls src="assets/audio/narracao.mp3" style="height:28px;max-width:220px"></audio>
-</div>
 </body>
 </html>

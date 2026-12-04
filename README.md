@@ -50,9 +50,11 @@ nenhuma skill de terceiros.
 Deck HTML interativo explicando o projeto, no ar em
 **[mystack-for-you.vercel.app](https://mystack-for-you.vercel.app)** — dá
 pra passar os slides direto no navegador, sem instalar nada. Tem narração em
-português (ElevenLabs) tocável num player flutuante. O fonte do deck mora em
-[`docs/apresentacao/`](docs/apresentacao) (`deck.src.html` → `python3
-build.py` gera o `.html` único e offline).
+português (ElevenLabs, voz Will), uma fala por slide — o botão **🔊
+Narração** nos controles liga/desliga, e o áudio troca sozinho a cada slide.
+O fonte do deck mora em [`docs/apresentacao/`](docs/apresentacao)
+(`deck.src.html` → `python3 build.py` gera o `.html` único e offline; os
+mp3 de `assets/audio/slides/` ficam fora do inline, de propósito).
 
 ## Como funciona
 
@@ -220,10 +222,10 @@ presets/
   catalog.json        catálogo de skills/agentes prontos instaláveis
   skills/, agents/    conteúdo de cada preset
 docs/apresentacao/
-  deck.src.html       fonte do deck (editável)
-  build.py            gera MyStack-for-you.html/index.html (único, offline)
-  index.html          cópia publicada no Vercel, com player de narração
-  assets/audio/       narração em português (ElevenLabs)
+  deck.src.html         fonte do deck (editável), com o botão de narração
+  build.py              gera MyStack-for-you.html/index.html (offline)
+  index.html            cópia publicada no Vercel (idêntica à offline)
+  assets/audio/slides/  uma narração mp3 por slide (ElevenLabs, voz Will)
 ```
 
 ## Licença
